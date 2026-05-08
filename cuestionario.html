@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz de Deportes</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+body {
+  background: #f4f6f9;
+}
+
+.pregunta {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.incorrecta {
+  border-left: 6px solid red;
+  background: #ffecec;
+}
+
+.correcta {
+  border-left: 6px solid green;
+  background: #eaffea;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+  <!-- Cookies -->
+  <div id="cookies" class="text-center mb-4">
+    <button class="btn btn-warning" onclick="aceptarCookies()">Aceptar Cookies</button>
+  </div>
+
+  <h2 class="text-center mb-4">🏆 Quiz de Deportes (Nivel Cultura General)</h2>
+
+  <form id="quiz">
+
+    <!-- 1 -->
+    <div class="pregunta" data-correcta="b">
+      <p>1. ¿Cuántos jugadores hay en un equipo de fútbol?</p>
+      <label><input type="radio" name="q1" value="a"> 10</label><br>
+      <label><input type="radio" name="q1" value="b"> 11</label><br>
+      <label><input type="radio" name="q1" value="c"> 12</label>
+    </div>
+
+    <!-- 2 -->
+    <div class="pregunta" data-correcta="a">
+      <p>2. ¿Qué deporte usa una pelota ovalada?</p>
+      <label><input type="radio" name="q2" value="a"> Rugby</label><br>
+      <label><input type="radio" name="q2" value="b"> Tenis</label><br>
+      <label><input type="radio" name="q2" value="c"> Golf</label>
+    </div>
+
+    <!-- 3 -->
+    <div class="pregunta" data-correcta="c">
+      <p>3. ¿Cuántos sets gana un hombre en Wimbledon?</p>
+      <label><input type="radio" name="q3" value="a"> 2</label><br>
+      <label><input type="radio" name="q3" value="b"> 4</label><br>
+      <label><input type="radio" name="q3" value="c"> 3</label>
+    </div>
+
+    <!-- 4 -->
+    <div class="pregunta" data-correcta="a">
+      <p>4. ¿Qué país ganó el Mundial 2010?</p>
+      <label><input type="radio" name="q4" value="a"> España</label><br>
+      <label><input type="radio" name="q4" value="b"> Brasil</label><br>
+      <label><input type="radio" name="q4" value="c"> Alemania</label>
+    </div>
+
+    <!-- 5 -->
+    <div class="pregunta" data-correcta="b">
+      <p>5. ¿En qué deporte hay “home run”?</p>
+      <label><input type="radio" name="q5" value="a"> Fútbol</label><br>
+      <label><input type="radio" name="q5" value="b"> Béisbol</label><br>
+      <label><input type="radio" name="q5" value="c"> Natación</label>
+    </div>
+
+    <!-- 6 -->
+    <div class="pregunta" data-correcta="c">
+      <p>6. ¿Cuántos jugadores hay en baloncesto en cancha?</p>
+      <label><input type="radio" name="q6" value="a"> 6</label><br>
+      <label><input type="radio" name="q6" value="b"> 4</label><br>
+      <label><input type="radio" name="q6" value="c"> 5</label>
+    </div>
+
+    <!-- 7 -->
+    <div class="pregunta" data-correcta="a">
+      <p>7. ¿Qué deporte usa guantes de boxeo?</p>
+      <label><input type="radio" name="q7" value="a"> Boxeo</label><br>
+      <label><input type="radio" name="q7" value="b"> Fútbol</label><br>
+      <label><input type="radio" name="q7" value="c"> Tenis</label>
+    </div>
+
+    <!-- 8 -->
+    <div class="pregunta" data-correcta="b">
+      <p>8. ¿Dónde se juegan los Juegos Olímpicos?</p>
+      <label><input type="radio" name="q8" value="a"> Cada año en el mismo país</label><br>
+      <label><input type="radio" name="q8" value="b"> En diferentes países</label><br>
+      <label><input type="radio" name="q8" value="c"> Solo en Europa</label>
+    </div>
+
+    <!-- 9 -->
+    <div class="pregunta" data-correcta="c">
+      <p>9. ¿Cuánto dura un partido de fútbol?</p>
+      <label><input type="radio" name="q9" value="a"> 60 min</label><br>
+      <label><input type="radio" name="q9" value="b"> 100 min</label><br>
+      <label><input type="radio" name="q9" value="c"> 90 min</label>
+    </div>
+
+    <!-- 10 -->
+    <div class="pregunta" data-correcta="a">
+      <p>10. ¿Qué deporte tiene el Grand Slam?</p>
+      <label><input type="radio" name="q10" value="a"> Tenis</label><br>
+      <label><input type="radio" name="q10" value="b"> Fútbol</label><br>
+      <label><input type="radio" name="q10" value="c"> Golf</label>
+    </div>
+
+    <!-- 11 -->
+    <div class="pregunta" data-correcta="b">
+      <p>11. ¿Qué deporte usa un puck?</p>
+      <label><input type="radio" name="q11" value="a"> Hockey sobre césped</label><br>
+      <label><input type="radio" name="q11" value="b"> Hockey sobre hielo</label><br>
+      <label><input type="radio" name="q11" value="c"> Rugby</label>
+    </div>
+
+    <!-- 12 -->
+    <div class="pregunta" data-correcta="c">
+      <p>12. ¿Quién es considerado el “rey del fútbol”?</p>
+      <label><input type="radio" name="q12" value="a"> Messi</label><br>
+      <label><input type="radio" name="q12" value="b"> Maradona</label><br>
+      <label><input type="radio" name="q12" value="c"> Pelé</label>
+    </div>
+
+    <!-- 13 -->
+    <div class="pregunta" data-correcta="a">
+      <p>13. ¿Cuántos lados tiene una pista de atletismo estándar?</p>
+      <label><input type="radio" name="q13" value="a"> Ovalada</label><br>
+      <label><input type="radio" name="q13" value="b"> Cuadrada</label><br>
+      <label><input type="radio" name="q13" value="c"> Triangular</label>
+    </div>
+
+    <!-- 14 -->
+    <div class="pregunta" data-correcta="b">
+      <p>14. ¿Qué deporte es el Tour de Francia?</p>
+      <label><input type="radio" name="q14" value="a"> Atletismo</label><br>
+      <label><input type="radio" name="q14" value="b"> Ciclismo</label><br>
+      <label><input type="radio" name="q14" value="c"> Automovilismo</label>
+    </div>
+
+    <!-- 15 -->
+    <div class="pregunta" data-correcta="c">
+      <p>15. ¿Cuántos puntos vale un triple en baloncesto?</p>
+      <label><input type="radio" name="q15" value="a"> 2</label><br>
+      <label><input type="radio" name="q15" value="b"> 1</label><br>
+      <label><input type="radio" name="q15" value="c"> 3</label>
+    </div>
+
+    <div class="text-center mt-4">
+      <button type="button" class="btn btn-primary" onclick="verificar()">Checar respuestas</button>
+      <button type="button" class="btn btn-secondary" onclick="corregir()">Corregir errores</button>
+    </div>
+
+  </form>
+</div>
+
+<script>
+function aceptarCookies() {
+  document.getElementById("cookies").style.display = "none";
+}
+
+function verificar() {
+  let preguntas = document.querySelectorAll(".pregunta");
+  let correctas = 0;
+
+  preguntas.forEach(p => {
+    p.classList.remove("incorrecta", "correcta");
+
+    let correcta = p.getAttribute("data-correcta");
+    let seleccion = p.querySelector("input:checked");
+
+    if (seleccion && seleccion.value === correcta) {
+      p.classList.add("correcta");
+      correctas++;
+    } else {
+      p.classList.add("incorrecta");
+    }
+  });
+
+  if (correctas === preguntas.length) {
+    Swal.fire("🎉 Felicidades", "Todas son correctas", "success");
+  } else {
+    Swal.fire("Resultado", `Tienes ${correctas} correctas`, "info");
+  }
+}
+
+/*
+CORREGIR:
+- SOLO marca errores
+- NO muestra respuestas
+- NO cambia opciones
+*/
+function corregir() {
+  let preguntas = document.querySelectorAll(".pregunta");
+
+  preguntas.forEach(p => {
+    let correcta = p.getAttribute("data-correcta");
+    let seleccion = p.querySelector("input:checked");
+
+    if (!seleccion || seleccion.value !== correcta) {
+      p.classList.add("incorrecta");
+    } else {
+      p.classList.remove("incorrecta");
+      p.classList.add("correcta");
+    }
+  });
+
+  Swal.fire("Revisión lista", "Corrige las que están en rojo", "info");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zorro de Juegos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Trebuchet MS', sans-serif;
+      background: linear-gradient(to bottom, #ffe9c9, #fff7eb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 500px;
+      width: 90%;
+    }
+
+    h1 {
+      color: #ff7b00;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .fox {
+      font-size: 90px;
+      margin-bottom: 15px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: white;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .morado {
+      background-color: #8e44ad;
+    }
+
+    .verde {
+      background-color: #27ae60;
+    }
+
+    .amarillo {
+      background-color: #f1c40f;
+      color: #333;
+    }
+
+    .azul {
+      background-color: #3498db;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="fox">🦊</div>
+    <h1>Zona de Juegos del Zorro</h1>
+    <p>¡Elige un juego y comienza la diversión!</p>
+
+    <div class="links">
+      <a class="btn morado" href="crucigrama.html">Crucigrama</a>
+      <a class="btn verde" href="cuestionario.html">Cuestionario</a>
+      <a class="btn morado" href="gatogame.html">Gato Game</a>
+      <a class="btn amarillo" href="memoramagame.html">Memorama Game</a>
+      <a class="btn azul" href="sopa de letras.html">Sopa de Letras</a>
+    </div>
+  </div>
+</body>
+</html>

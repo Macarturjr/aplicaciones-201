@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Crucigrama con pistas</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 40px);
+      gap: 5px;
+      justify-content: center;
+      margin: 20px;
+    }
+    input {
+      width: 40px;
+      height: 40px;
+      text-align: center;
+      font-size: 18px;
+    }
+    .blocked { background: #333; }
+    .pistas {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Crucigrama</h1>
+<h2 id="nivel">Nivel 1</h2>
+
+<div id="grid" class="grid"></div>
+
+<div class="pistas" id="pistas"></div>
+
+<button onclick="verificar()">Verificar</button>
+
+<script>
+let nivelActual = 0;
+
+const niveles = [
+  {
+    palabra: "SOL",
+    pista: "Estrella que ilumina la Tierra",
+    posiciones: [0,1,2]
+  },
+  {
+    palabra: "LUNA",
+    pista: "Satélite natural de la Tierra",
+    posiciones: [5,6,7,8]
+  },
+  {
+    palabra: "TIERRA",
+    pista: "Planeta donde vivimos",
+    posiciones: [10,11,12,13,14,15]
+  }
+];
+
+function crearGrid() {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  for (let i = 0; i < 25; i++) {
+    const input = document.createElement("input");
+    input.maxLength = 1;
+
+    if (!niveles[nivelActual].posiciones.includes(i)) {
+      input.disabled = true;
+      input.classList.add("blocked");
+    }
+
+    grid.appendChild(input);
+  }
+
+  // Mostrar pista
+  document.getElementById("pistas").innerHTML =
+    "<b>Pista:</b> " + niveles[nivelActual].pista;
+}
+
+function verificar() {
+  const inputs = document.querySelectorAll("#grid input");
+  const nivel = niveles[nivelActual];
+  let correcta = true;
+
+  nivel.posiciones.forEach((pos, i) => {
+    if (inputs[pos].value.toUpperCase() !== nivel.palabra[i]) {
+      correcta = false;
+    }
+  });
+
+  if (correcta) {
+    Swal.fire({
+      title: "¡Correcto!",
+      text: "Pasas al siguiente nivel",
+      icon: "success"
+    });
+
+    nivelActual++;
+
+    if (nivelActual >= niveles.length) {
+      Swal.fire({
+        title: "¡Ganaste!",
+        text: "Completaste todos los niveles",
+        icon: "success"
+      });
+    } else {
+      document.getElementById("nivel").innerText = "Nivel " + (nivelActual + 1);
+      crearGrid();
+    }
+
+  } else {
+    Swal.fire({
+      title: "Incorrecto",
+      text: "No puedes avanzar hasta completar la palabra",
+      icon: "error"
+    });
+  }
+}
+
+// iniciar
+crearGrid();
+</script>
+
+</body>
+</html>
